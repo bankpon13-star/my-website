@@ -1,0 +1,53 @@
+import customtkinter as ctk
+import random
+
+class JamasuGame(ctk.CTk):
+    def __init__(self):
+        super().__init__()
+        self.title("บวกเลขแสนสนุก - By Jamasu")
+        self.geometry("400x500")
+        self.score = 0
+        self.current_q = 1
+        
+        self.label_title = ctk.CTkLabel(self, text="🎮 บวกเลขแสนสนุก", font=("Itim", 24))
+        self.label_title.pack(pady=20)
+        
+        self.label_q = ctk.CTkLabel(self, text="ข้อที่ 1/10", font=("Itim", 18))
+        self.label_q.pack()
+        
+        self.label_math = ctk.CTkLabel(self, text="", font=("Arial", 50, "bold"))
+        self.label_math.pack(pady=30)
+        
+        self.entry = ctk.CTkEntry(self, placeholder_text="คำตอบ", font=("Arial", 20))
+        self.entry.pack(pady=10)
+        self.entry.bind("<Return>", lambda e: self.check_ans())
+        
+        self.btn = ctk.CTkButton(self, text="ตอบ!", command=self.check_ans, fg_color="#2ecc71")
+        self.btn.pack(pady=20)
+
+        self.label_credit = ctk.CTkLabel(self, text="🚀 Created By Jamasu", font=("Itim", 14))
+        self.label_credit.pack(side="bottom", pady=10)
+        
+        self.next_q()
+
+    def next_q(self):
+        if self.current_q > 10:
+            self.label_math.configure(text=f"จบเกม!\n{self.score}/10")
+            self.btn.configure(state="disabled")
+            return
+        self.a, self.b = random.randint(1, 20), random.randint(1, 20)
+        self.label_math.configure(text=f"{self.a} + {self.b}")
+        self.label_q.configure(text=f"ข้อที่ {self.current_q}/10")
+
+    def check_ans(self):
+        try:
+            if int(self.entry.get()) == self.a + self.b:
+                self.score += 1
+            self.current_q += 1
+            self.entry.delete(0, 'end')
+            self.next_q()
+        except: pass
+
+if __name__ == "__main__":
+    app = JamasuGame()
+    app.mainloop()
